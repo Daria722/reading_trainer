@@ -29,7 +29,7 @@
     {% for t in texts %}
     <div class="col-md-6 col-lg-4">
       <a href="{% url 'text_read' t.pk %}"
-         class="text-card {% cycle 'tone-mint' 'tone-peach' 'tone-blue' 'tone-lilac' %}"
+         class="text-card {% cycle 'tone-mint' 'tone-peach' 'tone-blue' 'tone-lilac' 'tone-yellow' 'tone-rose' 'tone-sage' 'tone-sand' 'tone-sky' 'tone-lavender' %}"
          data-num="{{ forloop.counter|stringformat:'02d' }}">
         <div class="card-meta">
           <div class="card-pills">

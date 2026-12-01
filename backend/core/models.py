@@ -1,9 +1,8 @@
 from django.db import models
 from django.conf import settings
-
-# Create your models here.
 from django.contrib.auth.models import User
 from .services import calculate_readability
+
 
 class Text(models.Model):
     DIFFICULTY_CHOICES = [
@@ -13,11 +12,12 @@ class Text(models.Model):
     ]
     title = models.CharField(max_length=255, verbose_name="Название текста")
     content = models.TextField(verbose_name="Текст для чтения")
+    order = models.PositiveIntegerField(default=0, verbose_name="Порядок")
     word_count = models.PositiveIntegerField(verbose_name="Количество слов", default=0)
     readability_score = models.FloatField(default=0, verbose_name="Индекс читабельности")
-    difficulty = models.CharField(max_length=10, choices=DIFFICULTY_CHOICES,
-                                  blank=True, verbose_name="Сложность")
-    
+    difficulty = models.CharField(
+        max_length=10, choices=DIFFICULTY_CHOICES, blank=True, verbose_name="Сложность"
+    )
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="Дата создания")
 
     def save(self, *args, **kwargs):
@@ -31,7 +31,7 @@ class Text(models.Model):
     @property
     def reading_minutes(self):
         """Расчётное время чтения по нормативу, минимум 1 минута."""
-        return max(1, round(self.word_count / settings.NORM_WPM))    
+        return max(1, round(self.word_count / settings.NORM_WPM))
 
     def __str__(self):
         return self.title
@@ -39,10 +39,13 @@ class Text(models.Model):
     class Meta:
         verbose_name = "Текст"
         verbose_name_plural = "Тексты"
+        ordering = ['order', 'pk']
+
 
 class Question(models.Model):
-    text = models.ForeignKey(Text, on_delete=models.CASCADE,
-                             related_name='questions', verbose_name="Текст")
+    text = models.ForeignKey(
+        Text, on_delete=models.CASCADE, related_name='questions', verbose_name="Текст"
+    )
     question_text = models.CharField(max_length=500, verbose_name="Вопрос")
 
     def __str__(self):
@@ -54,8 +57,9 @@ class Question(models.Model):
 
 
 class Answer(models.Model):
-    question = models.ForeignKey(Question, on_delete=models.CASCADE,
-                                 related_name='answers', verbose_name="Вопрос")
+    question = models.ForeignKey(
+        Question, on_delete=models.CASCADE, related_name='answers', verbose_name="Вопрос"
+    )
     answer_text = models.CharField(max_length=300, verbose_name="Вариант ответа")
     is_correct = models.BooleanField(default=False, verbose_name="Верный")
 
@@ -66,9 +70,14 @@ class Answer(models.Model):
         verbose_name = "Вариант ответа"
         verbose_name_plural = "Варианты ответов"
 
+
 class ReadingResult(models.Model):
-    user = models.ForeignKey(User, on_delete=models.CASCADE, null=True, blank=True, verbose_name="Пользователь")
-    text = models.ForeignKey(Text, on_delete=models.CASCADE, verbose_name="Прочитанный текст")
+    user = models.ForeignKey(
+        User, on_delete=models.CASCADE, null=True, blank=True, verbose_name="Пользователь"
+    )
+    text = models.ForeignKey(
+        Text, on_delete=models.CASCADE, verbose_name="Прочитанный текст"
+    )
     reading_time_seconds = models.FloatField(verbose_name="Время чтения (сек)")
     words_per_minute = models.FloatField(verbose_name="Скорость (слов/мин)")
     completed_at = models.DateTimeField(auto_now_add=True, verbose_name="Дата прохождения")

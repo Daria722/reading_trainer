@@ -148,5 +148,5 @@ MEDIA_URL = 'media/'
 MEDIA_ROOT = BASE_DIR.parent / 'media'
 
 # Параметры методики
-QUESTIONS_PER_TEST = 5     # N случайных вопросов
+QUESTIONS_PER_TEST = 8     # N случайных вопросов
 NORM_WPM = 180             # нормативная скорость чтения, слов/мин

@@ -13,7 +13,7 @@ from .badges import get_badges
 
 
 def text_list(request):
-    texts = Text.objects.all()
+    texts = Text.objects.order_by('order', 'pk')
     return render(request, 'text_list.html', {'texts': texts})
 
 
@@ -46,15 +46,23 @@ def text_test(request, pk):
         return redirect('text_read', pk=text.pk)
 
     if request.method == 'GET':
-        # При обновлении страницы вопросы не должны меняться
+        # Выбор N случайных вопросов из банка. При обновлении страницы набор и порядок не меняются
         if 'question_ids' not in request.session:
-            all_questions = list(text.questions.all())
+            all_ids = list(text.questions.values_list('pk', flat=True))
             n = settings.QUESTIONS_PER_TEST
-            selected = random.sample(all_questions, min(n, len(all_questions)))
-            request.session['question_ids'] = [q.pk for q in selected]
-        questions = Question.objects.filter(
-            pk__in=request.session['question_ids']
-        ).prefetch_related('answers')
+            request.session['question_ids'] = random.sample(all_ids, min(n, len(all_ids)))
+
+        ids = request.session['question_ids']
+        by_id = {q.pk: q for q in
+                 Question.objects.filter(pk__in=ids).prefetch_related('answers')}
+        questions = [by_id[i] for i in ids if i in by_id]    # порядок как в сессии
+
+        # Варианты ответов тоже перемешиваем
+        for q in questions:
+            answers = list(q.answers.all())
+            random.shuffle(answers)
+            q.shuffled_answers = answers
+
         return render(request, 'test.html', {'text': text, 'questions': questions})
 
     # POST: проверяем ответы
