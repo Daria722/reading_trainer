@@ -285,7 +285,7 @@ h1, h2, h3, h4, h5, .serif {
   padding: 3rem 0 1.5rem;
 }
 .footer-brand { font-size: 1.6rem; margin-bottom: 0.5rem; }
-.footer-text { color: var(--muted); max-width: 340px; }
+.footer-text { color: var(--muted); max-width: 440px; margin-bottom: 0; line-height: 1.6; }
 .footer-title {
   font-family: 'Jost', sans-serif;
   font-size: 0.85rem;
@@ -305,8 +305,18 @@ h1, h2, h3, h4, h5, .serif {
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: 0.9rem;
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  text-align: center;
+}
+
+.progress {
+  --bs-progress-bg: #dfe9e4;
+  --bs-progress-bar-bg: var(--accent);
+}
+.form-check-input:checked {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+.form-check-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 0.2rem rgba(36, 122, 107, 0.2);
 }

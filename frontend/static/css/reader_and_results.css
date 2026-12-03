@@ -16,7 +16,26 @@
   padding: 2.5rem 3rem;
   border: 1px solid var(--line);
 }
-.reading-text { font-size: 1.25rem; line-height: 1.9; }
+.reading-text {
+  font-size: 1.25rem;
+  line-height: 1.9;
+}
+
+/* Ползунок размера шрифта (если есть на странице чтения) */
+.font-size-bar {
+  max-width: 900px;
+  margin: 0 auto 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.font-size-bar input[type="range"] {
+  accent-color: var(--accent);
+  cursor: pointer;
+}
 
 /* ---------- Тест ---------- */
 .question-card {
@@ -28,7 +47,10 @@
   border: 1px solid var(--line);
 }
 .form-check { margin-bottom: 0.6rem; }
-.form-check-input:checked { background-color: var(--accent); border-color: var(--accent); }
+.form-check-input:checked {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
 .form-check-input:focus {
   border-color: var(--accent);
   box-shadow: 0 0 0 0.2rem rgba(36, 122, 107, 0.2);
@@ -40,7 +62,10 @@
   border-radius: 999px;
   background: #dfe9e4;
 }
-.progress-bar { background: var(--accent); border-radius: 999px; }
+.progress-bar {
+  background: var(--accent);
+  border-radius: 999px;
+}
 
 /* ---------- Результат ---------- */
 .page-hero-wide { max-width: none; }
@@ -121,4 +146,144 @@
 
 @media (max-width: 576px) {
   .info-card { flex-direction: column; text-align: center; padding: 1.5rem; }
+}
+
+/* ---------- Восстановление экрана результатов ---------- */
+.page-hero-wide {
+  max-width: none;
+}
+
+.metric-card,
+.info-card,
+.compare-card {
+  border-radius: 28px;
+  padding: 1.75rem 1.9rem;
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 26px rgba(23, 52, 44, 0.04);
+}
+
+.metric-card {
+  height: 100%;
+}
+
+.metric-label {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 0.45rem;
+}
+
+.metric-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.metric-unit {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-top: 0.35rem;
+}
+
+.info-card {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 1.35rem;
+}
+
+.info-icon {
+  flex-shrink: 0;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+}
+
+.info-label {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin-bottom: 0.2rem;
+}
+
+.info-title {
+  font-size: 1.65rem;
+  line-height: 1.2;
+  margin: 0 0 0.35rem;
+}
+
+.info-text {
+  margin: 0;
+  color: var(--muted);
+}
+
+.extra-badges {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.85rem;
+}
+
+.compare-title {
+  font-size: 1.75rem;
+  text-align: center;
+  margin: 2.2rem 0 0.35rem;
+}
+
+.compare-sub {
+  text-align: center;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+
+.compare-card {
+  height: 100%;
+  background: var(--white);
+}
+
+.delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border-radius: 999px;
+  padding: 0.25rem 0.8rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-top: 0.85rem;
+}
+
+.delta-up {
+  background: #e6f4ec;
+  color: #1d5a3a;
+}
+
+.delta-down {
+  background: #fcefdf;
+  color: #8a5a12;
+}
+
+.delta-same {
+  background: #e8eff9;
+  color: #3d5a85;
+}
+
+.compare-note {
+  max-width: 900px;
+  margin: 1.1rem auto 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+@media (max-width: 576px) {
+  .info-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 1.5rem;
+  }
 }
