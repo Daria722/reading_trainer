@@ -1,5 +1,9 @@
 {% extends 'base.html' %}
+{% load static %}
 {% block title %}Результаты — {{ result.text.title }}{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/review.css' %}">
+{% endblock %}
 {% block content %}
 
 <section class="page-hero page-hero-wide tone-blue">
@@ -18,7 +22,6 @@
 
 <div class="row g-4">
 
-  <!-- Основные показатели -->
   <div class="col-md-6 col-lg-3">
     <div class="metric-card tone-white">
       <div class="metric-label">Скорость чтения V</div>
@@ -48,7 +51,6 @@
     </div>
   </div>
 
-  <!-- Диагностика -->
   <div class="col-lg-8">
     <div class="info-card badge-{{ badge.category }}">
       <div class="info-icon">{{ badge.icon }}</div>
@@ -67,7 +69,6 @@
     </div>
   </div>
 
-  <!-- Время относительно норматива -->
   <div class="col-lg-4">
     <div class="info-card tone-white">
       <div class="info-icon info-icon-soft">⏱</div>
@@ -83,7 +84,6 @@
     </div>
   </div>
 
-  <!-- Сравнение с другими попытками -->
   {% if compare %}
   <div class="col-12">
     <h3 class="compare-title">Сравнение с другими прохождениями</h3>
@@ -119,7 +119,80 @@
 
 </div>
 
+{% if review %}
+<section class="review" id="review">
+  <div class="text-center">
+    <button class="btn-ghost" type="button" id="review-toggle"
+            data-target="#review-body"
+            aria-expanded="false" aria-controls="review-body"
+            data-show-text="Посмотреть разбор ответов{% if mistakes %} · ошибок: {{ mistakes }}{% endif %}"
+            data-hide-text="Скрыть разбор">
+      Посмотреть разбор ответов{% if mistakes %} · ошибок: {{ mistakes }}{% endif %}
+    </button>
+  </div>
+
+  <div class="review-collapse" id="review-body" hidden>
+    <div class="review-list">
+      {% for r in review %}
+      <article class="review-card {% if r.item.is_correct %}review-ok{% else %}review-bad{% endif %}">
+        <div class="review-head">
+          <span class="review-num">{{ forloop.counter|stringformat:"02d" }}</span>
+          <h4 class="review-question">{{ r.question.question_text }}</h4>
+          <span class="review-status">{% if r.item.is_correct %}✓ Верно{% else %}✕ Неверно{% endif %}</span>
+        </div>
+
+        <div class="review-answers">
+          <div class="review-line">
+            <span class="review-label">Ваш ответ</span>
+            {% if r.selected %}
+              <span class="review-answer {% if r.item.is_correct %}ok{% else %}bad{% endif %}">{{ r.selected.answer_text }}</span>
+            {% else %}
+              <span class="review-answer empty">Ответ не выбран</span>
+            {% endif %}
+          </div>
+          {% if not r.item.is_correct and r.correct %}
+          <div class="review-line">
+            <span class="review-label">Правильный ответ</span>
+            <span class="review-answer ok">{{ r.correct.answer_text }}</span>
+          </div>
+          {% endif %}
+        </div>
+
+        {% if not r.item.is_correct and r.explanation %}
+        <p class="review-explain">💡 {{ r.explanation }}</p>
+        {% endif %}
+
+        <button class="hint-btn{% if r.item.is_correct %} collapsed{% endif %}" type="button"
+                data-target="#hint-{{ r.question.pk }}"
+                aria-expanded="{% if r.item.is_correct %}false{% else %}true{% endif %}"
+                aria-controls="hint-{{ r.question.pk }}">
+          📍 Где это в тексте <span class="hint-arrow">▾</span>
+        </button>
+        <div class="hint-panel" id="hint-{{ r.question.pk }}"{% if r.item.is_correct %} hidden{% endif %}>
+          {% if r.evidence %}
+            <div class="hint-meta">
+              {% if r.evidence.approx %}Возможный фрагмент{% else %}Фрагмент из текста{% endif %}{% if r.evidence.paragraph %} · абзац {{ r.evidence.paragraph }}{% endif %}
+            </div>
+            <blockquote class="hint-quote">{{ r.evidence.quote }}</blockquote>
+            {% if r.evidence.approx %}
+            <p class="hint-empty">Фрагмент подобран автоматически и может быть неточным: ответ сформулирован другими словами.</p>
+            {% endif %}
+          {% else %}
+            <p class="hint-empty">Для этого вопроса фрагмент определить не удалось.</p>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
 <div class="text-center mt-5">
   <a href="{% url 'text_list' %}" class="btn-main">К списку текстов</a>
 </div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/review.js' %}"></script>
 {% endblock %}

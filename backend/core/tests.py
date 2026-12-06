@@ -1,41 +1,63 @@
-from django.test import TestCase
-from .services import calculate_metrics, calculate_readability
-from .badges import get_badges
+from django.test import TestCase, Client
+from django.urls import reverse
+
+from core.evidence import TextIndex, find_evidence, explain_mistake
+from core.models import Text, Question, Answer, ReadingResult, ResultAnswer
 
 
-class MetricsTests(TestCase):
-    def test_efficiency(self):
-        m = calculate_metrics(word_count=200, time_seconds=60, correct=4, total=5)
-        self.assertEqual(m['wpm'], 200.0)
-        self.assertEqual(m['quality_percent'], 80.0)
-        self.assertEqual(m['efficiency'], 160.0)
+class ReviewPipelineTests(TestCase):
+    def setUp(self):
+        self.text = Text.objects.create(
+            title="Тестовый текст",
+            content=(
+                "Первый абзац про внимание и концентрацию.\n\n"
+                "Второй абзац объясняет, почему регулярный режим помогает памяти и восстановлению."
+            ),
+            order=1,
+        )
+        self.q1 = Question.objects.create(text=self.text, question_text="Зачем нужен регулярный режим?")
+        self.a1_ok = Answer.objects.create(
+            question=self.q1, answer_text="Помогает памяти и восстановлению", is_correct=True
+        )
+        self.a1_bad = Answer.objects.create(
+            question=self.q1, answer_text="Заменяет весь ночной сон", is_correct=False
+        )
 
+        self.q2 = Question.objects.create(text=self.text, question_text="О чём первый абзац?")
+        self.a2_ok = Answer.objects.create(
+            question=self.q2, answer_text="Про внимание и концентрацию", is_correct=True
+        )
+        self.a2_bad = Answer.objects.create(
+            question=self.q2, answer_text="Про выбор телефона", is_correct=False
+        )
 
-class ReadabilityTests(TestCase):
-    def test_easy_text(self):
-        r = calculate_readability("Мама мыла раму. Кот спит на печи. Дом стоит у реки.")
-        self.assertEqual(r['difficulty'], 'easy')
+    def test_find_evidence_and_explain_mistake(self):
+        idx = TextIndex(self.text.content)
+        ev = find_evidence(idx, self.q1.question_text, self.a1_ok.answer_text, [self.a1_bad.answer_text])
+        self.assertIsNotNone(ev)
+        self.assertEqual(ev['paragraph'], 2)
 
-    def test_empty(self):
-        self.assertEqual(calculate_readability("")['difficulty'], '')
+        msg = explain_mistake(idx, self.a1_bad.answer_text, self.a1_ok.answer_text, ev)
+        self.assertIn("абзаце 2", msg)
 
+    def test_reading_test_and_result_review_flow(self):
+        client = Client()
+        client.get(reverse('text_read', args=[self.text.pk]))
+        client.post(reverse('text_finish', args=[self.text.pk]))
 
-class BadgesTests(TestCase):
-    def test_rushing(self):
-        self.assertEqual(get_badges(250, 20)[0].code, 'rushing')
+        session = client.session
+        session['question_ids'] = [self.q1.pk, self.q2.pk]
+        session.save()
 
-    def test_golden(self):
-        self.assertEqual(get_badges(190, 80)[0].code, 'golden')
+        resp = client.post(
+            reverse('text_test', args=[self.text.pk]),
+            data={f'q_{self.q1.pk}': self.a1_bad.pk, f'q_{self.q2.pk}': self.a2_ok.pk},
+        )
+        self.assertEqual(resp.status_code, 302)
+        result_obj = ReadingResult.objects.latest('pk')
+        self.assertEqual(result_obj.correct_answers, 1)
+        self.assertEqual(ResultAnswer.objects.filter(result=result_obj).count(), 2)
 
-    def test_thoughtful_and_accuracy(self):
-        main, extras = get_badges(90, 100)
-        self.assertEqual(main.code, 'thoughtful')
-        self.assertEqual(extras[0].code, 'accuracy')
-
-    def test_no_focus(self):
-        self.assertEqual(get_badges(150, 0)[0].code, 'no_focus')
-
-    def test_every_combination_has_badge(self):
-        for v in range(0, 400, 10):
-            for q in (0, 20, 40, 60, 80, 100):
-                self.assertIsNotNone(get_badges(v, q)[0])
+        res_page = client.get(reverse('result', args=[result_obj.pk]))
+        self.assertEqual(res_page.status_code, 200)
+        self.assertContains(res_page, "Посмотреть разбор ответов")

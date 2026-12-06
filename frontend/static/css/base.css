@@ -31,13 +31,13 @@ h1, h2, h3, h4, h5, .serif {
 .tone-mint     { background: linear-gradient(145deg, #e6f4ec, #cfe6db); }
 .tone-peach    { background: linear-gradient(145deg, #fcefdf, #f5d9bc); }
 .tone-blue     { background: linear-gradient(145deg, #e8eff9, #d3def0); }
-.tone-lilac    { background: linear-gradient(145deg, #f1ebf8, #ddd0ec); }
-.tone-yellow   { background: linear-gradient(145deg, #fffbe8, #faefc3); }
+.tone-lilac    { background: linear-gradient(145deg, #f1ebf8, #e0d5ee); }
+.tone-yellow   { background: linear-gradient(145deg, #fffbe8, #fef6d5); }
 .tone-rose     { background: linear-gradient(145deg, #fdf0f4, #f5dce4); }
 .tone-sage     { background: linear-gradient(145deg, #e7f2ea, #cde2d3); }
 .tone-sand     { background: linear-gradient(145deg, #f7efe2, #ead8be); }
 .tone-sky      { background: linear-gradient(145deg, #e5f3f8, #cbe5ef); }
-.tone-lavender { background: linear-gradient(145deg, #ece9fa, #d6d0f2); }
+.tone-lavender { background: linear-gradient(145deg, #ece9fa, #e0dcf4); }
 .tone-white    { background: var(--white); }
 
 /* ---------- Шапка ---------- */
@@ -319,4 +319,27 @@ h1, h2, h3, h4, h5, .serif {
 .form-check-input:focus {
   border-color: var(--accent);
   box-shadow: 0 0 0 0.2rem rgba(36, 122, 107, 0.2);
+}
+
+.hero {
+  max-width: 820px;
+  margin: 2rem auto 0;
+  padding: 2.5rem 2rem;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 18px 45px rgba(24, 54, 44, 0.06);
+}
+
+.hero-text {
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (max-width: 576px) {
+  .hero {
+    margin-top: 1.25rem;
+    padding: 1.8rem 1.25rem;
+    border-radius: 22px;
+  }
 }

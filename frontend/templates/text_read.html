@@ -3,6 +3,8 @@
 {% block title %}{{ text.title }} — Reading Trainer{% endblock %}
 {% block content %}
 
+<form id="csrf-form" class="d-none">{% csrf_token %}</form>
+
 <section class="page-hero tone-mint">
   <span class="eyebrow">Шаг 1 · Чтение</span>
   <div class="d-flex justify-content-between align-items-start gap-3 flex-wrap">
@@ -11,7 +13,7 @@
   </div>
   <div class="page-hero-meta">
     <span class="pill">{{ text.word_count }} слов</span>
-        {% if text.difficulty %}
+    {% if text.difficulty %}
     <span class="pill pill-{{ text.difficulty }}"
           title="Индекс читабельности: {{ text.readability_score|floatformat:0 }}">
       Сложность: {{ text.get_difficulty_display }}
@@ -40,5 +42,5 @@
 {% endblock %}
 
 {% block scripts %}
-<script src="{% static 'js/timer.js' %}"></script>
+<script src="{% static 'js/timer.js' %}?v=3"></script>
 {% endblock %}

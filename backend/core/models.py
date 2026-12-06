@@ -30,8 +30,8 @@ class Text(models.Model):
 
     @property
     def reading_minutes(self):
-        """Расчётное время чтения по нормативу, минимум 1 минута."""
-        return max(1, round(self.word_count / settings.NORM_WPM))
+        norm_wpm = getattr(settings, 'NORM_WPM', 180)
+        return max(1, round(self.word_count / max(1, norm_wpm)))
 
     def __str__(self):
         return self.title
@@ -43,10 +43,23 @@ class Text(models.Model):
 
 
 class Question(models.Model):
+    EVIDENCE_SOURCES = [
+        ('auto', 'Автопоиск'),
+        ('approx', 'Автопоиск (приблизительно)'),
+        ('manual', 'Вручную'),
+    ]
+
     text = models.ForeignKey(
         Text, on_delete=models.CASCADE, related_name='questions', verbose_name="Текст"
     )
     question_text = models.CharField(max_length=500, verbose_name="Вопрос")
+    evidence_quote = models.TextField(blank=True, verbose_name="Фрагмент текста (подсказка)")
+    evidence_paragraph = models.PositiveSmallIntegerField(
+        null=True, blank=True, verbose_name="Номер абзаца"
+    )
+    evidence_source = models.CharField(
+        max_length=10, blank=True, choices=EVIDENCE_SOURCES, verbose_name="Источник подсказки"
+    )
 
     def __str__(self):
         return self.question_text
@@ -88,8 +101,30 @@ class ReadingResult(models.Model):
     efficiency = models.FloatField(default=0, verbose_name="Эффективность E")
 
     def __str__(self):
-        return f"Результат: {self.words_per_minute} с/мин ({self.completed_at.strftime('%d.%m.%Y %H:%M')})"
+        return f"Результат: {self.words_per_minute} слов/мин ({self.completed_at.strftime('%d.%m.%Y %H:%M')})"
 
     class Meta:
         verbose_name = "Результат чтения"
         verbose_name_plural = "Результаты чтения"
+
+
+class ResultAnswer(models.Model):
+    result = models.ForeignKey(
+        ReadingResult, on_delete=models.CASCADE, related_name='review_items',
+        verbose_name="Результат"
+    )
+    question = models.ForeignKey(Question, on_delete=models.CASCADE, verbose_name="Вопрос")
+    selected_answer = models.ForeignKey(
+        Answer, on_delete=models.SET_NULL, null=True, blank=True, related_name='+',
+        verbose_name="Выбранный вариант"
+    )
+    is_correct = models.BooleanField(default=False, verbose_name="Верно")
+    order = models.PositiveSmallIntegerField(default=0, verbose_name="Порядок в тесте")
+
+    def __str__(self):
+        return f"{self.question_id}: {'верно' if self.is_correct else 'неверно'}"
+
+    class Meta:
+        ordering = ['order']
+        verbose_name = "Ответ в результате"
+        verbose_name_plural = "Ответы в результатах"
