@@ -70,89 +70,6 @@
 /* ---------- Результат ---------- */
 .page-hero-wide { max-width: none; }
 
-.metric-card {
-  height: 100%;
-  padding: 1.8rem;
-  border-radius: 28px;
-}
-.metric-card.accent-border { border: 2px solid var(--accent); }
-.metric-label { color: var(--muted); font-size: 0.95rem; margin-bottom: 0.4rem; }
-.metric-value {
-  font-family: 'Playfair Display', serif;
-  font-size: 2.7rem;
-  font-weight: 700;
-  line-height: 1.1;
-}
-.metric-unit { color: var(--muted); font-size: 0.9rem; margin-top: 0.3rem; }
-
-/* ---------- Диагностика и время ---------- */
-.info-card {
-  height: 100%;
-  display: flex;
-  align-items: center;
-  gap: 1.4rem;
-  padding: 1.8rem 2rem;
-  border-radius: 28px;
-}
-.info-icon {
-  flex-shrink: 0;
-  width: 76px;
-  height: 76px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.75);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 2.3rem;
-}
-.info-icon-soft { background: #e8eff9; }
-.info-label { color: var(--muted); font-size: 0.95rem; margin-bottom: 0.2rem; }
-.info-title { font-size: 1.7rem; line-height: 1.2; margin: 0 0 0.4rem; }
-.info-text { margin: 0; }
-.extra-badges { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
-
-.badge-success { background: linear-gradient(145deg, #e6f4ec, #cfe6db); }
-.badge-neutral { background: linear-gradient(145deg, #e8eff9, #d3def0); }
-.badge-growth  { background: linear-gradient(145deg, #fcefdf, #f5d9bc); }
-
-/* ---------- Сравнение со средним ---------- */
-.compare-title {
-  font-size: 1.7rem;
-  text-align: center;
-  margin: 1.5rem 0 0.4rem;
-}
-.compare-sub {
-  text-align: center;
-  color: var(--muted);
-  margin: 0;
-}
-.delta {
-  display: inline-block;
-  border-radius: 999px;
-  padding: 0.2rem 0.85rem;
-  font-size: 0.9rem;
-  font-weight: 500;
-  margin-top: 0.9rem;
-}
-.delta-up   { background: #d6ece0; color: #1d5a3a; }
-.delta-down { background: #f8e3c2; color: #8a5a12; }
-.delta-same { background: #e8eff9; color: #3d5a85; }
-.compare-note {
-  text-align: center;
-  color: var(--muted);
-  font-size: 0.9rem;
-  margin: 0.2rem 0 0;
-}
-
-@media (max-width: 576px) {
-  .info-card { flex-direction: column; text-align: center; padding: 1.5rem; }
-}
-
-/* ---------- Восстановление экрана результатов ---------- */
-.page-hero-wide {
-  max-width: none;
-}
-
 .metric-card,
 .info-card,
 .compare-card {
@@ -161,17 +78,9 @@
   border: 1px solid var(--line);
   box-shadow: 0 10px 26px rgba(23, 52, 44, 0.04);
 }
-
-.metric-card {
-  height: 100%;
-}
-
-.metric-label {
-  color: var(--muted);
-  font-size: 0.95rem;
-  margin-bottom: 0.45rem;
-}
-
+.metric-card { height: 100%; }
+.metric-card.accent-border { border: 2px solid var(--accent); }
+.metric-label { color: var(--muted); font-size: 0.95rem; margin-bottom: 0.45rem; }
 .metric-value {
   font-family: 'Playfair Display', serif;
   font-size: 2.5rem;
@@ -179,20 +88,15 @@
   line-height: 1.1;
   color: var(--ink);
 }
+.metric-unit { color: var(--muted); font-size: 0.9rem; margin-top: 0.35rem; }
 
-.metric-unit {
-  color: var(--muted);
-  font-size: 0.9rem;
-  margin-top: 0.35rem;
-}
-
+/* ---------- Диагностика и время ---------- */
 .info-card {
   height: 100%;
   display: flex;
   align-items: center;
   gap: 1.35rem;
 }
-
 .info-icon {
   flex-shrink: 0;
   width: 68px;
@@ -204,48 +108,31 @@
   justify-content: center;
   font-size: 2rem;
 }
+.info-icon-soft { background: rgba(255, 255, 255, 0.85); }
+.info-label { color: var(--muted); font-size: 0.92rem; margin-bottom: 0.2rem; }
+.info-title { font-size: 1.65rem; line-height: 1.2; margin: 0 0 0.35rem; }
+.info-text { margin: 0; color: var(--muted); }
+.extra-badges { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.85rem; }
 
-.info-label {
-  color: var(--muted);
-  font-size: 0.92rem;
-  margin-bottom: 0.2rem;
-}
+.badge-success { background: linear-gradient(145deg, #e6f4ec, #cfe6db); }
+.badge-neutral { background: linear-gradient(145deg, #f7efe2, #ead8be); }
+.badge-growth  { background: linear-gradient(145deg, #f7efe2, #ead8be); }
 
-.info-title {
-  font-size: 1.65rem;
-  line-height: 1.2;
-  margin: 0 0 0.35rem;
-}
-
-.info-text {
-  margin: 0;
-  color: var(--muted);
-}
-
-.extra-badges {
-  display: flex;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-  margin-top: 0.85rem;
-}
-
+/* ---------- Сравнение со средним ---------- */
 .compare-title {
   font-size: 1.75rem;
   text-align: center;
   margin: 2.2rem 0 0.35rem;
 }
-
 .compare-sub {
   text-align: center;
   color: var(--muted);
   margin-bottom: 1.5rem;
 }
-
 .compare-card {
   height: 100%;
   background: var(--white);
 }
-
 .delta {
   display: inline-flex;
   align-items: center;
@@ -256,22 +143,9 @@
   font-weight: 500;
   margin-top: 0.85rem;
 }
-
-.delta-up {
-  background: #e6f4ec;
-  color: #1d5a3a;
-}
-
-.delta-down {
-  background: #fcefdf;
-  color: #8a5a12;
-}
-
-.delta-same {
-  background: #e8eff9;
-  color: #3d5a85;
-}
-
+.delta-up   { background: #e6f4ec; color: #1d5a3a; }
+.delta-down { background: #f7efe2; color: #6c5534; }
+.delta-same { background: #f7efe2; color: #6c5534; }
 .compare-note {
   max-width: 900px;
   margin: 1.1rem auto 0;

@@ -6,7 +6,7 @@
 {% endblock %}
 {% block content %}
 
-<section class="page-hero page-hero-wide tone-blue">
+<section class="page-hero page-hero-wide tone-mint">
   <span class="eyebrow">Шаг 3 · Результаты</span>
   <h1 class="page-hero-title">{{ result.text.title }}</h1>
   <div class="page-hero-meta">
@@ -23,7 +23,7 @@
 <div class="row g-4">
 
   <div class="col-md-6 col-lg-3">
-    <div class="metric-card tone-white">
+    <div class="metric-card tone-sand">
       <div class="metric-label">Скорость чтения V</div>
       <div class="metric-value">{{ result.words_per_minute|floatformat:1 }}</div>
       <div class="metric-unit">слов в минуту</div>
@@ -37,14 +37,14 @@
     </div>
   </div>
   <div class="col-md-6 col-lg-3">
-    <div class="metric-card tone-peach">
+    <div class="metric-card tone-sand">
       <div class="metric-label">Время чтения</div>
       <div class="metric-value">{{ result.reading_time_seconds|floatformat:0 }} с</div>
       <div class="metric-unit">норматив: {{ result.norm_time_seconds|floatformat:0 }} с</div>
     </div>
   </div>
   <div class="col-md-6 col-lg-3">
-    <div class="metric-card tone-lilac">
+    <div class="metric-card tone-mint">
       <div class="metric-label">Эффективность E</div>
       <div class="metric-value">{{ result.efficiency|floatformat:1 }}</div>
       <div class="metric-unit">E = V · Q</div>
@@ -70,7 +70,7 @@
   </div>
 
   <div class="col-lg-4">
-    <div class="info-card tone-white">
+    <div class="info-card tone-sand">
       <div class="info-icon info-icon-soft">⏱</div>
       <div>
         <div class="info-label">Время чтения</div>

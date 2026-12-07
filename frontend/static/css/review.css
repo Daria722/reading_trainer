@@ -98,8 +98,8 @@
 .hint-quote {
   margin: 0.4rem 0 0;
   padding: 0.9rem 1.2rem;
-  background: linear-gradient(145deg, #fcfaf0, #f5eed2);
-  border-left: 4px solid #e7ddb7;
+  background: linear-gradient(145deg, #fffefa, #fcf9ee);
+  border-left: 4px solid #eadc9f;
   border-radius: 0 16px 16px 0;
   font-style: italic;
   line-height: 1.7;
