@@ -7,11 +7,20 @@ from django.db.models import Avg, Count, Q
 from django.http import JsonResponse
 from django.shortcuts import render, redirect, get_object_or_404
 from django.views.decorators.csrf import ensure_csrf_cookie
+from django.views.decorators.http import require_POST
 
 from .badges import get_badges
 from .evidence import TextIndex, find_evidence, explain_mistake
 from .models import Text, Question, Answer, ReadingResult, ResultAnswer
 from .services import calculate_metrics
+
+
+def _user_results_condition(request):
+    session_ids = request.session.get('result_ids', [])
+    condition = Q(pk__in=session_ids)
+    if request.user.is_authenticated:
+        condition = condition | Q(user=request.user)
+    return condition
 
 
 def text_list(request):
@@ -237,14 +246,9 @@ def result(request, pk):
 
 
 def results_list(request):
-    session_ids = request.session.get('result_ids', [])
-    condition = Q(pk__in=session_ids)
-    if request.user.is_authenticated:
-        condition = condition | Q(user=request.user)
-
     attempts_qs = (
         ReadingResult.objects
-        .filter(condition)
+        .filter(_user_results_condition(request))
         .select_related('text')
         .order_by('-completed_at', '-pk')
     )
@@ -264,3 +268,15 @@ def results_list(request):
         'summary': summary,
         'first_text': first_text,
     })
+
+
+@require_POST
+def result_delete(request, pk):
+    obj = get_object_or_404(ReadingResult.objects.filter(_user_results_condition(request)), pk=pk)
+    obj.delete()
+
+    saved_ids = request.session.get('result_ids', [])
+    if pk in saved_ids:
+        request.session['result_ids'] = [i for i in saved_ids if i != pk]
+
+    return redirect('results_list')

@@ -7,5 +7,6 @@ urlpatterns = [
     path('text/<int:pk>/finish/', views.text_finish, name='text_finish'),
     path('text/<int:pk>/test/', views.text_test, name='text_test'),
     path('result/<int:pk>/', views.result, name='result'),
+    path('result/<int:pk>/delete/', views.result_delete, name='result_delete'),
     path('results/', views.results_list, name='results_list'),
 ]

@@ -43,21 +43,77 @@ h1, h2, h3, h4, h5, .serif {
   line-height: 1.25;
 }
 
-/* ---------- Мягкая пастельная гамма (мята, шалфей, светло-голубой, крем/лён) ---------- */
 /* ---------- Мягкая пастельная гамма без повторов и без резкой плотности ---------- */
 .tone-mint     { background: linear-gradient(145deg, #e7f3eb, #d6e9dd); color: #1e3c32; } /* 01 — мята */
 .tone-peach    { background: linear-gradient(145deg, #fbf0e4, #f4dec7); color: #5c3d22; } /* 02 — тёплый персик */
 .tone-blue     { background: linear-gradient(145deg, #e6f0f9, #d4e4f3); color: #234257; } /* 03 — светло-голубой */
 .tone-lilac    { background: linear-gradient(145deg, #e5f1f4, #d2e6ec); color: #213e47; } /* 04 — мягкая бирюза */
-.tone-yellow   { background: linear-gradient(145deg, #faf4e6, #efe4cc); color: #4f4228; } /* 05 — приглушённый крем (мягче, чем было) */
+.tone-yellow   { background: linear-gradient(145deg, #faf4e6, #efe4cc); color: #4f4228; } /* 05 — приглушённый крем */
 .tone-rose     { background: linear-gradient(145deg, #e6f2ec, #d4e8de); color: #1e3c32; } /* 06 — росисто-мятный */
-.tone-sage     { background: linear-gradient(145deg, #ecf3e6, #dbe7d1); color: #293b21; } /* 07 — нежный шалфей (мягче, чем было) */
-.tone-sand     { background: linear-gradient(145deg, #e9eff5, #d6e1ec); color: #253a4d; } /* 08 — вместо песочного: мягкий дымчато-голубой */
-.tone-sky      { background: linear-gradient(145deg, #f8ebe0, #edd6c2); color: #543820; } /* 09 — мягкий абрикосово-персиковый вместо голубого */.tone-lavender { background: linear-gradient(145deg, #e8eef7, #d5e0ee); color: #233750; }
+.tone-sage     { background: linear-gradient(145deg, #ecf3e6, #dbe7d1); color: #293b21; } /* 07 — нежный шалфей */
+.tone-sand     { background: linear-gradient(145deg, #e9eff5, #d6e1ec); color: #253a4d; } /* 08 — мягкий дымчато-голубой */
+.tone-sky      { background: linear-gradient(145deg, #f8ebe0, #edd6c2); color: #543820; } /* 09 — мягкий абрикосово-персиковый */
+.tone-lavender { background: linear-gradient(145deg, #e8eef7, #d5e0ee); color: #233750; }
 .tone-white    { background: var(--white); }
 
 /* ---------- Шапка ---------- */
 .site-nav { padding: 1.5rem 0 0.8rem; }
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.58rem 1.25rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.94rem;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.nav-btn-primary {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(46, 97, 83, 0.16);
+}
+.nav-btn-primary:hover {
+  background: var(--accent-dark);
+  color: #fff;
+  transform: translateY(-1px);
+}
+.nav-btn-secondary {
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--accent);
+  border: 1px solid rgba(46, 97, 83, 0.16);
+}
+.nav-btn-secondary:hover {
+  background: var(--accent-light);
+  color: var(--accent-dark);
+  transform: translateY(-1px);
+}
+.nav-btn-danger {
+  background: rgba(255, 255, 255, 0.85);
+  color: #8c3f32;
+  border: 1px solid rgba(140, 63, 50, 0.22);
+  cursor: pointer;
+}
+.nav-btn-danger:hover {
+  background: #f9e6e2;
+  color: #6e2d22;
+  transform: translateY(-1px);
+}
+
 .brand {
   display: inline-block;
   text-decoration: none;
@@ -330,6 +386,51 @@ h1, h2, h3, h4, h5, .serif {
 }
 .btn-main:disabled { opacity: 0.6; transform: none; box-shadow: none; }
 
+/* ---------- Страница истории результатов ---------- */
+.results-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.history-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  padding: 1.5rem 1.8rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+  flex-wrap: wrap;
+}
+.history-date {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 0.25rem;
+}
+.history-title {
+  font-size: 1.3rem;
+  margin-bottom: 0.65rem;
+}
+.history-pills {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+.history-actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.empty-results-box {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 3rem 2rem;
+  text-align: center;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+}
+
 /* ---------- Футер ---------- */
 .site-footer {
   margin-top: 5.5rem;
@@ -386,94 +487,4 @@ h1, h2, h3, h4, h5, .serif {
     border-radius: 26px;
   }
   .hero::before, .hero::after { display: none; }
-}
-/* ---------- Кнопки в шапке ---------- */
-.nav-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-.nav-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  flex-wrap: wrap;
-}
-.nav-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.58rem 1.25rem;
-  border-radius: 999px;
-  font-weight: 600;
-  font-size: 0.94rem;
-  text-decoration: none;
-  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
-}
-.nav-btn-primary {
-  background: var(--accent);
-  color: #fff;
-  box-shadow: 0 6px 16px rgba(46, 97, 83, 0.16);
-}
-.nav-btn-primary:hover {
-  background: var(--accent-dark);
-  color: #fff;
-  transform: translateY(-1px);
-}
-.nav-btn-secondary {
-  background: rgba(255, 255, 255, 0.85);
-  color: var(--accent);
-  border: 1px solid rgba(46, 97, 83, 0.16);
-}
-.nav-btn-secondary:hover {
-  background: var(--accent-light);
-  color: var(--accent-dark);
-  transform: translateY(-1px);
-}
-
-/* ---------- Страница истории результатов ---------- */
-.results-history-list {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-.history-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.2rem;
-  padding: 1.5rem 1.8rem;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow-soft);
-  flex-wrap: wrap;
-}
-.history-date {
-  font-size: 0.85rem;
-  color: var(--muted);
-  margin-bottom: 0.25rem;
-}
-.history-title {
-  font-size: 1.3rem;
-  margin-bottom: 0.65rem;
-}
-.history-pills {
-  display: flex;
-  gap: 0.45rem;
-  flex-wrap: wrap;
-}
-.history-actions {
-  display: flex;
-  gap: 0.6rem;
-  flex-wrap: wrap;
-}
-.empty-results-box {
-  background: var(--white);
-  border-radius: var(--radius-lg);
-  padding: 3rem 2rem;
-  text-align: center;
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow-soft);
 }

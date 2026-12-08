@@ -55,6 +55,11 @@
         <div class="history-actions">
           <a href="{% url 'result' item.pk %}" class="nav-btn nav-btn-secondary">Подробнее и разбор</a>
           <a href="{% url 'text_read' item.text.pk %}" class="nav-btn nav-btn-primary">Пройти снова</a>
+          <form method="post" action="{% url 'result_delete' item.pk %}" class="d-inline"
+                onsubmit="return confirm('Удалить этот результат прохождения?');">
+            {% csrf_token %}
+            <button type="submit" class="nav-btn nav-btn-danger">Удалить</button>
+          </form>
         </div>
       </article>
     {% endfor %}
