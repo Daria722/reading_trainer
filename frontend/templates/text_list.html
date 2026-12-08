@@ -26,10 +26,11 @@
 
   <div class="row g-4">
     {% for t in texts %}
+    {% with n=forloop.counter %}
     <div class="col-md-6 col-lg-4">
       <a href="{% url 'text_read' t.pk %}"
-         class="text-card {% cycle 'tone-mint' 'tone-peach' 'tone-blue' 'tone-lilac' 'tone-yellow' 'tone-rose' 'tone-sage' 'tone-sand' 'tone-sky' 'tone-lavender' %}"
-         data-num="{{ forloop.counter|stringformat:'02d' }}">
+         class="text-card {% if n == 1 %}tone-mint{% elif n == 2 %}tone-peach{% elif n == 3 %}tone-blue{% elif n == 4 %}tone-lilac{% elif n == 5 %}tone-yellow{% elif n == 6 %}tone-rose{% elif n == 7 %}tone-sage{% elif n == 8 %}tone-sand{% elif n == 9 %}tone-sky{% else %}tone-lavender{% endif %}"
+         data-num="{{ n|stringformat:'02d' }}">
         <div class="card-meta">
           <div class="card-pills">
             <span class="pill">Слов: {{ t.word_count }}</span>
@@ -49,6 +50,7 @@
         <span class="card-cta">Начать чтение <span class="arrow">→</span></span>
       </a>
     </div>
+    {% endwith %}
     {% empty %}
     <p class="text-center text-muted">Текстов пока нет. Добавьте их через админ-панель.</p>
     {% endfor %}

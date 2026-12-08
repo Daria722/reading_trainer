@@ -3,7 +3,7 @@ import time
 
 from django.conf import settings
 from django.db import transaction
-from django.db.models import Avg, Count
+from django.db.models import Avg, Count, Q
 from django.http import JsonResponse
 from django.shortcuts import render, redirect, get_object_or_404
 from django.views.decorators.csrf import ensure_csrf_cookie
@@ -16,7 +16,11 @@ from .services import calculate_metrics
 
 def text_list(request):
     texts = Text.objects.order_by('order', 'pk')
-    return render(request, 'text_list.html', {'texts': texts})
+    first_text = texts.first()
+    return render(request, 'text_list.html', {
+        'texts': texts,
+        'first_text': first_text,
+    })
 
 
 @ensure_csrf_cookie
@@ -116,6 +120,11 @@ def text_test(request, pk):
         for row in rows:
             row.result = result
         ResultAnswer.objects.bulk_create(rows)
+
+    saved_ids = request.session.get('result_ids', [])
+    if result.pk not in saved_ids:
+        saved_ids.insert(0, result.pk)
+    request.session['result_ids'] = saved_ids[:50]
 
     for key in ('read_start', 'read_end', 'read_text_id', 'question_ids'):
         request.session.pop(key, None)
@@ -224,4 +233,34 @@ def result(request, pk):
         'faster': faster,
         'review': review,
         'mistakes': mistakes,
+    })
+
+
+def results_list(request):
+    session_ids = request.session.get('result_ids', [])
+    condition = Q(pk__in=session_ids)
+    if request.user.is_authenticated:
+        condition = condition | Q(user=request.user)
+
+    attempts_qs = (
+        ReadingResult.objects
+        .filter(condition)
+        .select_related('text')
+        .order_by('-completed_at', '-pk')
+    )
+    attempts = list(attempts_qs)
+
+    summary = attempts_qs.aggregate(
+        total_attempts=Count('pk'),
+        avg_wpm=Avg('words_per_minute'),
+        avg_q=Avg('comprehension'),
+        avg_e=Avg('efficiency'),
+    )
+
+    first_text = Text.objects.order_by('order', 'pk').first()
+
+    return render(request, 'results_list.html', {
+        'attempts': attempts,
+        'summary': summary,
+        'first_text': first_text,
     })

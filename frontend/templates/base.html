@@ -14,15 +14,22 @@
   {% block extra_css %}{% endblock %}
 </head>
 <body>
-<nav class="site-nav">
+  <nav class="site-nav">
     <div class="container">
-      <a class="brand" href="{% url 'text_list' %}">
-        <span class="brand-top">
-          <span class="brand-icon" aria-hidden="true">📖</span>
-          <span class="brand-name">Reading Trainer</span>
-        </span>
-        <span class="brand-sub">скорость чтения и понимание смысла</span>
-      </a>
+      <div class="nav-inner">
+        <a class="brand" href="{% url 'text_list' %}">
+          <span class="brand-top">
+            <span class="brand-icon" aria-hidden="true">📖</span>
+            <span class="brand-name">Reading Trainer</span>
+          </span>
+          <span class="brand-sub">скорость чтения и понимание смысла</span>
+        </a>
+
+        <div class="nav-actions">
+          <a class="nav-btn nav-btn-primary" href="{% url 'text_list' %}#texts">Начать тренировку</a>
+          <a class="nav-btn nav-btn-secondary" href="{% url 'results_list' %}">Результаты</a>
+        </div>
+      </div>
     </div>
   </nav>
 
@@ -30,7 +37,7 @@
     {% block content %}{% endblock %}
   </main>
 
-<footer class="site-footer">
+  <footer class="site-footer">
     <div class="container">
       <div class="row g-4 align-items-start">
         <div class="col-lg-4">
@@ -43,6 +50,7 @@
           <ul class="footer-links">
             <li><a href="{% url 'text_list' %}">Все тексты</a></li>
             <li><a href="{% url 'text_list' %}#texts">Начать тренировку</a></li>
+            <li><a href="{% url 'results_list' %}">Результаты</a></li>
           </ul>
         </div>
 

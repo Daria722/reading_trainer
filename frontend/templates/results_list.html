@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block title %}Результаты — Reading Trainer{% endblock %}
+{% block content %}
+
+<section class="page-hero page-hero-wide tone-mint">
+  <span class="eyebrow">Ваши прохождения</span>
+  <h1 class="page-hero-title">Результаты тренировок</h1>
+  <div class="page-hero-meta">
+    <span class="pill">Всего попыток: {{ summary.total_attempts|default:0 }}</span>
+    {% if summary.total_attempts %}
+      <span class="pill">Средняя скорость: {{ summary.avg_wpm|floatformat:1 }} слов/мин</span>
+      <span class="pill">Среднее понимание: {{ summary.avg_q|floatformat:0 }}%</span>
+    {% endif %}
+  </div>
+</section>
+
+{% if attempts %}
+  <div class="row g-4 mb-4">
+    <div class="col-md-4">
+      <div class="metric-card tone-sand">
+        <div class="metric-label">Средняя скорость V</div>
+        <div class="metric-value">{{ summary.avg_wpm|floatformat:1 }}</div>
+        <div class="metric-unit">слов в минуту</div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="metric-card tone-mint">
+        <div class="metric-label">Среднее понимание Q</div>
+        <div class="metric-value">{{ summary.avg_q|floatformat:0 }}%</div>
+        <div class="metric-unit">точность ответов</div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="metric-card tone-blue">
+        <div class="metric-label">Средняя эффективность E</div>
+        <div class="metric-value">{{ summary.avg_e|floatformat:1 }}</div>
+        <div class="metric-unit">E = V · Q</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="results-history-list">
+    {% for item in attempts %}
+      <article class="history-card tone-white">
+        <div class="history-main">
+          <div class="history-date">{{ item.completed_at|date:"d.m.Y · H:i" }}</div>
+          <h2 class="history-title">{{ item.text.title }}</h2>
+          <div class="history-pills">
+            <span class="pill">V: {{ item.words_per_minute|floatformat:1 }} слов/мин</span>
+            <span class="pill">Q: {{ item.comprehension|floatformat:0 }}% ({{ item.correct_answers }}/{{ item.questions_total }})</span>
+            <span class="pill">E: {{ item.efficiency|floatformat:1 }}</span>
+            <span class="pill">{{ item.reading_time_seconds|floatformat:0 }} с</span>
+          </div>
+        </div>
+        <div class="history-actions">
+          <a href="{% url 'result' item.pk %}" class="nav-btn nav-btn-secondary">Подробнее и разбор</a>
+          <a href="{% url 'text_read' item.text.pk %}" class="nav-btn nav-btn-primary">Пройти снова</a>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+
+  <div class="text-center mt-5">
+    <a href="{% url 'text_list' %}#texts" class="btn-main">К списку текстов</a>
+  </div>
+{% else %}
+  <div class="empty-results-box">
+    <h2 class="serif mb-2">Пока нет сохранённых результатов</h2>
+    <p class="text-muted mb-4">Пройдите любой текст и тест — ваши показатели и разбор ответов появятся здесь автоматически.</p>
+    <a href="{% url 'text_list' %}#texts" class="btn-main">Выбрать текст</a>
+  </div>
+{% endif %}
+
+{% endblock %}
