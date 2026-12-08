@@ -148,10 +148,10 @@ h1, h2, h3, h4, h5, .serif {
 }
 .brand-sub {
   display: block;
-  font-size: 0.82rem;
-  letter-spacing: 0.05em;
+  font-size: 0.96rem;
+  letter-spacing: 0.02em;
   color: var(--muted);
-  margin-top: 0.25rem;
+  margin-top: 0.28rem;
   font-weight: 500;
 }
 .brand:hover .brand-name { color: var(--accent); }
